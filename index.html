@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-ONE Cold Rush — soft drinks from Sangmeshwar, Ratnagiri</title>
+<meta name="description" content="A-ONE Cold Rush soft drinks: 11 flavours in 200 ml and 6 in 500 ml. Factory outlet and wholesale rates for shops, distributors, weddings and events. Sangmeshwar, Ratnagiri.">
+<link rel="preload" href="assets/reveal.mp4" as="video" type="video/mp4">
+<style>
+@font-face{font-family:"Shoulders";src:url(assets/fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Shoulders";src:url(assets/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--black:#000;--frost:#eef7fb;--stage:#3f7d12;--glow:#8fcf2f;--ice:#0a2a5c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--black);color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+canvas{display:block}
+.disp{font-family:Shoulders;font-weight:900;text-transform:uppercase;line-height:.86}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:76px;z-index:60;display:flex;align-items:center;gap:40px;padding:0 clamp(16px,4vw,56px);transition:background .4s,backdrop-filter .4s}
+.nav.solid{background:rgba(0,0,0,.55);backdrop-filter:blur(14px)}
+.brand{display:block;height:44px}
+.brand img{height:100%;width:auto;display:block;border-radius:4px}
+.links{display:flex;gap:30px;margin-left:auto;font-size:14.5px;font-weight:500;list-style:none}
+.links a{opacity:.9}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.call{height:42px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);display:flex;align-items:center;font-size:14px;font-weight:600}
+.menu-btn{height:42px;padding:0 18px 0 20px;border-radius:999px;background:#fff;color:#000;font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:12px;position:relative;z-index:2}
+.menu-btn i{position:relative;width:18px;height:12px;display:block}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;border-radius:2px;transition:transform .4s cubic-bezier(.2,.7,.2,1),top .4s}
+.menu-btn i::before{top:1px}.menu-btn i::after{top:9px}
+.menu-open .menu-btn i::before{top:5px;transform:rotate(45deg)}.menu-open .menu-btn i::after{top:5px;transform:rotate(-45deg)}
+
+/* ---------- full-screen menu ---------- */
+.menu{position:fixed;inset:0;z-index:55;background:var(--stage);clip-path:circle(0 at calc(100% - 90px) 38px);transition:clip-path .8s cubic-bezier(.7,0,.2,1),background-color .6s;visibility:hidden;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,80px);padding:120px clamp(16px,4vw,56px) 40px;overflow:auto}
+.menu.open{clip-path:circle(150% at calc(100% - 90px) 38px);visibility:visible}
+.menu nav ol{list-style:none;counter-reset:m}
+.menu nav li{overflow:hidden}
+.menu nav a{display:flex;align-items:baseline;gap:18px;font-family:Shoulders;font-weight:900;text-transform:uppercase;font-size:clamp(52px,7.4vw,118px);line-height:.95;transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.menu.open nav a{transform:none}
+.menu nav a small{font:500 15px Poppins;opacity:.75;text-transform:none}
+.menu nav a:hover{opacity:.75}
+.menu aside{align-self:end;display:grid;gap:34px;opacity:0;transform:translateY(20px);transition:opacity .5s .35s,transform .5s .35s}
+.menu.open aside{opacity:1;transform:none}
+.menu h4{font-size:13.5px;font-weight:600;opacity:.8;margin-bottom:12px}
+.menu .chips{display:flex;flex-wrap:wrap;gap:8px}
+.menu .chips button{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);font-size:13.5px;font-weight:500}
+.menu .chips button:hover{background:#fff;color:#000}
+.menu .tel{display:block;font-family:Shoulders;font-weight:800;font-size:44px;line-height:1.05}
+.menu p{font-size:15px;line-height:1.6;opacity:.9;max-width:36ch}
+
+/* ---------- 1. video hero ---------- */
+.intro{position:relative;height:180vh;background:#000}
+.intro .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.frame{position:absolute;inset:0;overflow:hidden;will-change:transform,border-radius;transform-origin:50% 50%}
+.frame video,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 22%,transparent 50%,rgba(0,0,0,.8) 100%),linear-gradient(90deg,rgba(0,0,0,.55),transparent 45%)}
+.intro .copy{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(40px,8vh,80px);right:clamp(16px,4vw,56px);display:flex;align-items:flex-end;justify-content:space-between;gap:30px;z-index:2;will-change:transform,opacity}
+.intro h1{font-size:clamp(64px,7.4vw,124px);max-width:11ch;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+.intro p{font-size:16.5px;line-height:1.55;max-width:34ch;color:rgba(255,255,255,.9)}
+.intro .r{display:grid;gap:18px;justify-items:end;text-align:right}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{height:46px;padding:0 24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:600;transition:transform .3s cubic-bezier(.2,.7,.2,1);white-space:nowrap}
+.btn.fill{background:#fff;color:#000}
+.btn.line{border:1.5px solid rgba(255,255,255,.85)}
+.btn.dark{background:#000;color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:2px;height:44px;background:rgba(255,255,255,.25);overflow:hidden;z-index:2}
+.cue::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:#fff;animation:cue 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes cue{to{top:100%}}
+.replay{position:absolute;right:clamp(16px,4vw,56px);top:92px;z-index:2;height:34px;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);font-size:13px;font-weight:500;opacity:0;transition:opacity .4s}
+.replay.on{opacity:1}
+
+/* ---------- 2. flavour slider ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:var(--stage);transition:background-color .9s cubic-bezier(.4,0,.2,1)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 52%,var(--glow) 0%,transparent 70%);opacity:.55}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,rgba(0,0,0,.35));pointer-events:none}
+.slide{position:absolute;inset:0;visibility:hidden}
+.slide.on{visibility:visible}
+.word{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font-family:Shoulders;font-weight:900;text-transform:uppercase;line-height:.8;color:#fff;pointer-events:none;will-change:transform}
+.word span{display:block;font-size:clamp(110px,21vw,320px);white-space:nowrap}
+.word span+span{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.85)}
+.bottle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(30vh,280px);height:min(74vh,680px);margin-top:30px;will-change:transform;z-index:2;cursor:grab;touch-action:pan-y}
+.bottle canvas{width:100%;height:100%}
+.sc{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(64px,10vh,96px);width:min(400px,40vw);z-index:3;will-change:transform}
+.pill{display:inline-flex;height:34px;align-items:center;padding:0 16px;border:1.5px solid rgba(255,255,255,.85);border-radius:999px;font-size:13px;font-weight:600}
+.sc p{margin-top:14px;font-size:16px;line-height:1.55;color:rgba(255,255,255,.88);max-width:34ch}
+.sc .btns{margin-top:20px}
+.sizes{position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(64px,10vh,96px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.sizes span{font:500 13.5px Poppins;opacity:.85}
+.seg{display:flex;background:rgba(0,0,0,.25);border-radius:999px;padding:4px}
+.seg button{height:44px;min-width:92px;border-radius:999px;font-family:Shoulders;font-weight:900;font-size:28px;opacity:.7;transition:background .3s,color .3s,opacity .3s}
+.seg button[aria-pressed=true]{background:#fff;color:#000;opacity:1}
+.seg button:disabled{opacity:.25;cursor:not-allowed}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;z-index:6;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform .3s}
+.arrow:hover{transform:translateY(-50%) scale(1.07)}
+.arrow svg{width:42%;height:42%}
+.arrow.prev{left:clamp(10px,2vw,28px)}.arrow.next{right:clamp(10px,2vw,28px)}
+.dashes{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:7px;z-index:6}
+.dash{width:28px;height:4px;border-radius:9px;background:#fff;opacity:.32;position:relative;transition:opacity .4s}
+.dash::before{content:"";position:absolute;inset:-12px 0}
+.dash.on{opacity:1}
+#parts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+/* ---------- 3. spin ---------- */
+.spin{position:relative;height:340vh;background:var(--frost);color:#000}
+.spin .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr minmax(240px,32vw) 1fr;align-items:center}
+.spin .sb{grid-column:2;height:min(86vh,760px);justify-self:center;width:min(34vh,300px)}
+.spin .sb canvas{width:100%;height:100%}
+.spin .side{padding:0 clamp(16px,4vw,64px);position:relative;height:60vh}
+.facet{position:absolute;inset:0 clamp(16px,4vw,64px);display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.facet.on{opacity:1;transform:none}
+.facet h3{font-family:Shoulders;font-weight:900;font-size:clamp(54px,6.4vw,104px);line-height:.88;text-transform:uppercase}
+.facet p{margin-top:16px;font-size:16.5px;line-height:1.6;max-width:36ch;color:#1d2a33}
+.spin .meter{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:min(320px,60vw);height:3px;background:#0002;border-radius:3px}
+.spin .meter i{position:absolute;inset:0 auto 0 0;background:#000;border-radius:3px;width:0}
+
+/* ---------- 4. menu card ---------- */
+.carte{background:var(--ice);padding:clamp(90px,12vw,160px) clamp(16px,4vw,56px);position:relative;overflow:hidden}
+.carte::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 40% at 80% 0%,rgba(80,160,255,.35),transparent 70%),radial-gradient(40% 30% at 10% 100%,rgba(255,122,0,.25),transparent 70%)}
+.carte-head{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;max-width:1240px;margin:0 auto}
+.carte h2{font-size:clamp(70px,9.5vw,160px)}
+.carte-head p{font-size:16.5px;line-height:1.6;color:#d6e4f3;max-width:42ch}
+.card-menu{position:relative;max-width:1240px;margin:56px auto 0;background:#fbfaf6;color:#0b1a33;border-radius:6px;padding:clamp(24px,4vw,56px);box-shadow:0 40px 100px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.06)}
+.card-menu header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:3px double #0b1a33;padding-bottom:18px}
+.card-menu header img{height:54px;border-radius:4px}
+.card-menu header b{font-family:Shoulders;font-weight:900;font-size:40px;text-transform:uppercase;letter-spacing:.02em}
+.card-menu header span{font-size:13px;color:#4a5668;text-align:right;line-height:1.5}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th{font:600 13px Poppins;color:#4a5668;text-align:left;padding:14px 8px 10px;border-bottom:1px solid #0b1a3326}
+th.sz,td.sz{text-align:center;width:96px}
+td{padding:14px 8px;border-bottom:1px dashed #0b1a3326;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.fname{display:flex;align-items:center;gap:14px}
+.fname i{width:12px;height:38px;border-radius:3px;flex:none}
+.fname b{font-family:Shoulders;font-weight:900;font-size:30px;text-transform:uppercase;line-height:1}
+.fname small{display:block;font-size:13.5px;color:#4a5668;margin-top:3px}
+td.lead{width:100%;position:relative}
+td.lead::after{content:"";position:absolute;left:8px;right:8px;bottom:46%;border-bottom:2px dotted #0b1a3333}
+.dot{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0b1a33;color:#fff;font-size:15px;font-weight:600}
+.no{color:#0b1a3340;font-size:20px}
+.new{display:inline-block;margin-left:10px;padding:3px 9px;border-radius:99px;background:#ff7a00;color:#fff;font:600 11.5px Poppins;vertical-align:middle}
+.card-menu footer{margin-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:3px double #0b1a33;padding-top:18px;font-size:14px;color:#34404f}
+.card-menu footer a{font-weight:600;color:#0b1a33;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- 5. shelf ---------- */
+.shelf{position:relative;height:300vh;background:#000}
+.shelf .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.shelf h2{font-size:clamp(64px,9vw,150px);padding:0 clamp(16px,4vw,56px)}
+.shelf .sub{padding:14px clamp(16px,4vw,56px) 0;font-size:16px;color:#c9d3da;max-width:60ch}
+.track{display:flex;gap:28px;padding:28px clamp(16px,4vw,56px) 0;will-change:transform}
+.card{flex:0 0 auto;width:260px;border-radius:28px;padding:22px 22px 20px;position:relative;overflow:hidden;color:#fff}
+.card .cb{height:min(46vh,380px);display:grid;place-items:center}
+.card canvas{width:min(17vh,140px);height:min(44vh,360px)}
+.card h4{font-family:Shoulders;font-weight:900;font-size:40px;line-height:.9;text-transform:uppercase;margin-top:6px}
+.card .tag{font-size:13px;opacity:.9;margin-top:6px}
+.card .ask{margin-top:14px;height:40px;width:100%;border-radius:999px;background:#fff;color:#000;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
+
+/* ---------- 6. where (scroll-scrubbed FPV) ---------- */
+.where{position:relative;height:420vh;background:#000}
+.where .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.where video,.where img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.where .v2{opacity:0}
+.where .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.65),transparent 55%),linear-gradient(0deg,rgba(0,0,0,.5),transparent 40%)}
+.where .cap{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(50px,10vh,100px);max-width:620px;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.where .cap.on{opacity:1;transform:none}
+.where .cap h2{font-size:clamp(60px,8vw,130px)}
+.where .cap p{margin-top:16px;font-size:16.5px;line-height:1.6;max-width:40ch;color:rgba(255,255,255,.9)}
+.where .prog{position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(50px,10vh,100px);display:grid;gap:10px;justify-items:end;font-size:13.5px;font-weight:500}
+.where .prog div{width:160px;height:3px;background:rgba(255,255,255,.3);border-radius:3px;position:relative}
+.where .prog i{position:absolute;inset:0 auto 0 0;background:#fff;border-radius:3px}
+
+/* ---------- 7. trade ---------- */
+.trade{background:var(--frost);color:#000;padding:clamp(80px,12vw,160px) clamp(16px,4vw,56px)}
+.trade-head{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end}
+.trade h2{font-size:clamp(64px,8.6vw,140px)}
+.trade-head p{font-size:17px;line-height:1.6;max-width:44ch;color:#1d2a33}
+.who{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #000}
+.who div{padding:28px 28px 8px 0}
+.who div+div{padding-left:28px;border-left:1px solid #0003}
+.who h3{font-size:22px;font-weight:600}
+.who p{margin-top:10px;font-size:15.5px;line-height:1.6;color:#33414b;max-width:32ch}
+
+/* ---------- 8. contact ---------- */
+.contact{position:relative;background:var(--stage);transition:background-color .9s;padding:clamp(80px,12vw,150px) clamp(16px,4vw,56px) 40px;overflow:hidden}
+.contact h2{font-size:clamp(64px,10vw,170px);max-width:9ch}
+.phones{margin-top:44px;display:flex;flex-wrap:wrap;gap:16px}
+.phones a{display:flex;align-items:center;gap:14px;padding:18px 28px;border-radius:999px;background:#fff;color:#000;font-family:Shoulders;font-weight:800;font-size:clamp(34px,4vw,52px);line-height:1}
+.phones a svg{width:30px;height:30px}
+.phones a.wa{background:#000;color:#fff}
+.addr{margin-top:40px;font-size:16px;line-height:1.6;max-width:44ch;color:rgba(255,255,255,.9)}
+.foot{margin-top:100px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.75);border-top:1px solid rgba(255,255,255,.3);padding-top:22px}
+.contact .ghost{position:absolute;right:-4vw;bottom:-8vw;font-family:Shoulders;font-weight:900;font-size:40vw;line-height:.8;color:rgba(0,0,0,.12);pointer-events:none;text-transform:uppercase}
+
+@media (max-width:900px){
+ .links,.call{display:none}
+ .nav{gap:16px}.menu-btn{margin-left:auto}
+ .menu{grid-template-columns:1fr;padding-top:100px}
+ .menu aside{align-self:start}
+ .intro .copy{flex-direction:column;align-items:flex-start}
+ .intro .r{justify-items:start;text-align:left}
+ .word{top:40%}
+ .word span{font-size:clamp(80px,26vw,200px)}
+ .bottle{top:40%;width:min(19vh,160px);height:min(46vh,400px);margin-top:10px}
+ .dash{width:18px;height:3px}.dashes{gap:6px}
+ .card-menu header span{display:none}
+ .sc{left:16px;right:16px;width:auto;bottom:70px}
+ .sc p{font-size:15px}
+ .sizes{right:16px;bottom:auto;top:92px}
+ .seg button{height:36px;min-width:70px;font-size:22px}
+ .arrow{top:40%;width:42px;height:42px}
+ .spin .stick{grid-template-columns:1fr;grid-template-rows:1fr auto}
+ .spin .sb{grid-row:1;grid-column:1;height:54vh;width:21vh;margin-top:70px}
+ .spin .side{grid-row:2;grid-column:1;height:34vh}
+ .facet h3{font-size:48px}
+ .carte-head,.trade-head,.who{grid-template-columns:1fr}
+ .card-menu header b{font-size:30px}
+ th.sz,td.sz{width:58px}
+ td.lead{display:none}
+ .fname b{font-size:24px}
+ .who div+div{padding-left:0;border-left:0;border-top:1px solid #0003}
+ .card{width:200px}.card canvas{width:110px;height:280px}.card .cb{height:290px}.shelf h2{font-size:64px}
+ .where .prog{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+ <a class="brand" href="#top" aria-label="A-ONE Cold Rush home"><img src="assets/logo.png" alt="A-ONE Cold Rush"></a>
+ <ul class="links"><li><a href="#flavours">Flavours</a></li><li><a href="#menu-card">Menu</a></li><li><a href="#where">Where to buy</a></li><li><a href="#trade">Wholesale</a></li></ul>
+ <a class="call" href="tel:+917588237504">Call 75882 37504</a>
+ <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span id="menuLbl">Menu</span><i aria-hidden="true"></i></button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
+ <nav aria-label="Main">
+  <ol>
+   <li><a href="#top">Home <small>The reveal</small></a></li>
+   <li><a href="#flavours">Flavours <small>All 12</small></a></li>
+   <li><a href="#label">On the label <small>Turn the bottle</small></a></li>
+   <li><a href="#menu-card">The menu <small>200 ml and 500 ml</small></a></li>
+   <li><a href="#where">Where to buy <small>Village to city</small></a></li>
+   <li><a href="#trade">Wholesale <small>Shops, distributors, events</small></a></li>
+   <li><a href="#contact">Contact</a></li>
+  </ol>
+ </nav>
+ <aside>
+  <div><h4>Jump to a flavour</h4><div class="chips" id="chips"></div></div>
+  <div><h4>Call the factory</h4><a class="tel" href="tel:+917588237504">75882 37504</a><a class="tel" href="tel:+919270065821">92700 65821</a></div>
+  <div><h4>Factory outlet</h4><p>Cold Rush Beverages, Fanasat, Sangmeshwar, Dist. Ratnagiri, Maharashtra.</p></div>
+ </aside>
+</div>
+
+<main>
+ <!-- 1. reveal video -->
+ <section class="intro" id="top" aria-label="A-ONE Cold Rush">
+  <div class="stick">
+   <div class="frame" id="frame">
+    <img src="assets/reveal-start.jpg" alt="" id="revealPoster">
+    <video id="reveal" src="assets/reveal.mp4" muted playsinline preload="auto" aria-label="A-ONE Cold Rush bottles rising out of a water splash, ending on the Cold Rush logo"></video>
+   </div>
+   <button class="replay" id="replay">Play again</button>
+   <div class="copy" id="introCopy">
+    <h1 class="disp">Cold drinks from Ratnagiri</h1>
+    <div class="r">
+     <p>A-ONE Cold Rush, bottled in Sangmeshwar. Eleven flavours in 200 ml, six in 500 ml, sold from our factory outlet at wholesale rates.</p>
+     <div class="btns"><a class="btn fill" href="#flavours">See the flavours</a><a class="btn line" href="#menu-card">Open the menu</a></div>
+    </div>
+   </div>
+   <div class="cue" aria-hidden="true"></div>
+  </div>
+ </section>
+
+ <!-- 2. flavour slider -->
+ <section class="hero" id="flavours" aria-roledescription="carousel" aria-label="Cold Rush flavours" tabindex="-1">
+  <canvas id="parts"></canvas>
+  <div id="slides"></div>
+  <button class="arrow prev" id="prev" aria-label="Previous flavour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="arrow next" id="next" aria-label="Next flavour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="dashes" id="dashes" role="tablist" aria-label="Choose a flavour"></div>
+  <div class="sizes"><span id="sizeNote">Bottle size</span><div class="seg" role="group" aria-label="Bottle size"><button id="s200" aria-pressed="true">200 ml</button><button id="s500" aria-pressed="false">500 ml</button></div></div>
+ </section>
+
+ <!-- 3. spin -->
+ <section class="spin" id="label" aria-label="What's on the label">
+  <div class="stick">
+   <div class="side l"><div class="facet" data-f="0"><h3>Turn it round</h3><p>Keep scrolling and the bottle turns. What you read next comes straight off the real label.</p></div>
+    <div class="facet" data-f="2"><h3>Made in Ratnagiri</h3><p>Bottled by Cold Rush Beverages at Fanasat, Sangmeshwar, in Ratnagiri district, Maharashtra. FSSAI licensed.</p></div></div>
+   <div class="sb" id="spinBottle"><canvas aria-label="A Cold Rush bottle turning as you scroll" role="img"></canvas></div>
+   <div class="side r"><div class="facet" data-f="1"><h3 id="spinName">Jeera Masala</h3><p>Ingredients and nutrition are listed per 100 ml on the back, next to the batch number and MRP.</p></div>
+    <div class="facet" data-f="3"><h3>Store it cold</h3><p>Keep in a cool, dry place and shake well before use. Once opened, refrigerate and drink within two days.</p></div></div>
+  </div>
+  <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+ </section>
+
+ <!-- 4. menu card -->
+ <section class="carte" id="menu-card" aria-label="The Cold Rush menu">
+  <div class="carte-head">
+   <h2 class="disp">The menu</h2>
+   <p>Every flavour we bottle and the sizes it comes in. Rates depend on quantity and change with the season, so call or message for today's rate.</p>
+  </div>
+  <div class="card-menu">
+   <header><img src="assets/logo.png" alt="A-ONE Cold Rush"><b>Drinks menu</b><span>Factory outlet<br>Wholesale rates on call</span></header>
+   <table>
+    <thead><tr><th scope="col">Flavour</th><th scope="col" aria-hidden="true"></th><th scope="col" class="sz">200 ml</th><th scope="col" class="sz">500 ml</th></tr></thead>
+    <tbody id="menuRows"></tbody>
+   </table>
+   <footer><span>Chilled, in PET bottles. Shake well before use.</span><span>Today's rate: <a href="tel:+917588237504">75882 37504</a> · <a href="tel:+919270065821">92700 65821</a></span></footer>
+  </div>
+ </section>
+
+ <!-- 5. shelf -->
+ <section class="shelf" id="fridge" aria-label="All 200 ml flavours">
+  <div class="stick">
+   <h2 class="disp">The whole fridge</h2>
+   <p class="sub">All eleven 200 ml flavours side by side. Tap one to ask about it on WhatsApp.</p>
+   <div class="track" id="track"></div>
+  </div>
+ </section>
+
+ <!-- 6. where -->
+ <section class="where" id="where" aria-label="Where to buy Cold Rush">
+  <div class="stick">
+   <img class="poster" src="assets/village-start.jpg" alt="">
+   <video class="v1" id="v1" src="assets/village.mp4" muted playsinline preload="auto" aria-label="Flying down a village lane in Ratnagiri to a shop with a Cold Rush poster"></video>
+   <video class="v2" id="v2" src="assets/city.mp4" muted playsinline preload="auto" aria-label="Flying along a city street at dusk into a store stocked with Cold Rush"></video>
+   <div class="shade"></div>
+   <div class="cap" data-c="0"><h2 class="disp">In the village shop</h2><p>From the kirana at the end of the lane in Ratnagiri district, where the fridge sits right by the door.</p></div>
+   <div class="cap" data-c="1"><h2 class="disp">And the city store</h2><p>To general stores in town, stocked by our distributors. Ask for Cold Rush wherever you buy cold drinks.</p></div>
+   <div class="prog" aria-hidden="true"><span id="whereLbl">Village</span><div><i id="whereBar"></i></div></div>
+  </div>
+ </section>
+
+ <!-- 7. trade -->
+ <section class="trade" id="trade" aria-label="Wholesale and events">
+  <div class="trade-head">
+   <h2 class="disp">Straight from the factory</h2>
+   <p>We sell from our own factory outlet at wholesale rates, so the price you pay is the price at the gate. Call us with the flavours, sizes and quantities you need.</p>
+  </div>
+  <div class="who">
+   <div><h3>Retail shops</h3><p>Stock a mixed fridge of all flavours. Small 200 ml bottles move fast at the counter.</p></div>
+   <div><h3>Distributors</h3><p>Regular supply for your route at factory-outlet rates. Tell us your area and volume.</p></div>
+   <div><h3>Weddings, parties and events</h3><p>Chilled bottles for guests, in the flavours you choose. Give us your date and headcount.</p></div>
+  </div>
+ </section>
+
+ <!-- 8. contact -->
+ <section class="contact" id="contact" aria-label="Contact">
+  <div class="ghost" aria-hidden="true">Rush</div>
+  <h2 class="disp">Call for today's rate</h2>
+  <div class="phones">
+   <a href="tel:+917588237504"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>75882 37504</a>
+   <a href="tel:+919270065821"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>92700 65821</a>
+   <a class="wa" href="https://wa.me/917588237504" target="_blank" rel="noopener">WhatsApp us</a>
+  </div>
+  <p class="addr">Cold Rush Beverages, Fanasat, Sangmeshwar, Dist. Ratnagiri, Maharashtra.</p>
+  <div class="foot"><span>© 2027 Cold Rush Beverages</span><span>A-ONE Cold Rush · 200 ml and 500 ml</span></div>
+ </section>
+</main>
+
+<script>
+(() => {
+const FL = [
+ {k:'jeera',a:'Jeera',b:'Masala',pill:'Real spice blend',tag:'Authentic jeera flavour, spicy and refreshing.',stage:'#4a2e10',glow:'#c08a45',s:[200,500]},
+ {k:'lemon',a:'Clear',b:'Lemon',pill:'Real fruit blend',tag:'Zesty lemon burst, pure and refreshing.',stage:'#3a7410',glow:'#a7dc3a',s:[200]},
+ {k:'blueberry',a:'Blue',b:'berry',pill:'Berry bliss',tag:'Fresh blueberry flavour, cool and refreshing.',stage:'#23285e',glow:'#7d73e0',s:[200]},
+ {k:'kokum',a:'Rubab',b:'Kokum',pill:'Real fruit blend',tag:'Zesty kokum burst, rich and refreshing.',stage:'#4a0714',glow:'#c0284e',s:[200]},
+ {k:'soda',a:'Royal',b:'Soda',pill:'Extra strong',tag:'Classic soda, crisp and refreshing. Pure soda, perfectly refreshing.',stage:'#0a1a4a',glow:'#4b74d6',s:[200,500]},
+ {k:'pineapple',a:'Pine',b:'apple',pill:'Tropical refreshment',tag:'Special pineapple, sweet and cool.',stage:'#d45e00',glow:'#ffc23a',s:[200,500]},
+ {k:'mojito',a:'Mint',b:'Mojito',pill:'Minty, fizzy, fresh',tag:'Cool mint blast, fresh and reviving.',stage:'#2a6512',glow:'#8fd16a',s:[200]},
+ {k:'mango',a:'Mango',b:'Special',pill:'Real fruit blend',tag:'Juicy mango sensation, rich and refreshing.',stage:'#d98800',glow:'#ffd84a',s:[200,500]},
+ {k:'orange',a:'Orange',b:'Burst',pill:'Real fruit blend',tag:'Zesty orange burst, tangy and refreshing. Only in 500 ml.',stage:'#d24a00',glow:'#ffa13a',s:[500]},
+ {k:'litchi',a:'Lit',b:'chi',pill:'Real litchi blend',tag:'Sweet litchi burst, juicy and refreshing.',stage:'#c2305c',glow:'#ff93b6',s:[200]},
+ {k:'apple',a:'Green Apple',b:'Mojito',pill:'Real fruit blend',tag:'Zesty green apple burst, cool and refreshing.',stage:'#477512',glow:'#b8e35a',s:[200]},
+ {k:'cola',a:'Super',b:'Cola',pill:'Real cola blend',tag:'Zesty cola burst, bold and refreshing.',stage:'#4e0306',glow:'#d1262c',s:[200,500]}
+];
+const nameOf=f=>f.k==='orange'?'Orange':`${f.a}${/^[a-z]/.test(f.b)?'':' '}${f.b}`;
+const LIQ={jeera:'rgba(150,95,40,.9)',lemon:'rgba(232,244,170,.72)',blueberry:'rgba(95,60,160,.9)',kokum:'rgba(135,25,60,.92)',soda:'rgba(225,235,245,.4)',pineapple:'rgba(250,205,70,.88)',mojito:'rgba(205,235,175,.7)',mango:'rgba(245,155,30,.92)',orange:'rgba(255,140,30,.92)',litchi:'rgba(248,210,222,.8)',apple:'rgba(170,215,105,.85)',cola:'rgba(55,22,12,.95)'};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IMG={200:{},500:{}};
+const jobs=[]; FL.forEach(f=>f.s.forEach(sz=>jobs.push(new Promise(r=>{const i=new Image(); i.onload=()=>{IMG[sz][f.k]=i;r();}; i.onerror=r; i.src=`assets/labels/${sz}/${f.k}.jpg`;}))));
+const loaded=Promise.all(jobs);
+const wa=(t)=>'https://wa.me/917588237504?text='+encodeURIComponent(t);
+
+/* ---------- bottle renderer: the real label wrapped round the bottle ---------- */
+const SHAPE={200:{hw:2.5,band:1.0,by:.43,neck:.2,cap:.48,sh:.19},500:{hw:3.05,band:.7,by:.5,neck:.18,cap:.4,sh:.2}};
+function path(c,w,h,S){
+ const r=w/2, nk=w*S.neck, capH=h*.065, neckH=h*.045, sh=h*S.sh;
+ c.beginPath(); c.moveTo(-nk,capH); c.lineTo(-nk,capH+neckH);
+ c.bezierCurveTo(-nk,capH+neckH+sh*.5,-r,capH+neckH+sh*.4,-r,capH+neckH+sh);
+ if(S===SHAPE[500]){ // waist grip on the 500 ml
+  const y1=h*.36,y2=h*.44; c.lineTo(-r,y1); c.quadraticCurveTo(-r*.9,(y1+y2)/2,-r,y2); }
+ c.lineTo(-r,h-r*.25); c.quadraticCurveTo(-r,h,-r+r*.25,h); c.lineTo(r-r*.25,h); c.quadraticCurveTo(r,h,r,h-r*.25);
+ if(S===SHAPE[500]){ const y1=h*.36,y2=h*.44; c.lineTo(r,y2); c.quadraticCurveTo(r*.9,(y1+y2)/2,r,y1); }
+ c.lineTo(r,capH+neckH+sh); c.bezierCurveTo(r,capH+neckH+sh*.4,nk,capH+neckH+sh*.5,nk,capH+neckH); c.lineTo(nk,capH); c.closePath();
+}
+function drawBottle(cv,k,rot,opts={}){
+ const sz=opts.size||200, img=IMG[sz][k]; if(!img) return;
+ const S=SHAPE[sz], ctx=cv.getContext('2d');
+ const dpr=Math.min(2,devicePixelRatio||1), W=cv.clientWidth, H=cv.clientHeight; if(!W) return;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+ ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+ const sc=opts.scale||1, w=Math.min(W*.92,H/(S.hw+.05))*sc, h=w*S.hw, t=opts.t||0;
+ const ghosts=opts.smear?Math.min(6,Math.ceil(opts.smear/14)):0;
+ for(let g=ghosts;g>=0;g--){
+  ctx.save(); ctx.globalAlpha=g?.18:1;
+  ctx.translate(W/2-g*(opts.smear||0)/Math.max(1,ghosts)*(opts.dir||1),H-h-(H-h)*.5+(opts.lift||0)); ctx.rotate(opts.tilt||0);
+  if(!g){ctx.save();ctx.fillStyle='rgba(0,0,0,.28)';ctx.filter='blur(12px)';ctx.beginPath();ctx.ellipse(0,h+w*.05,w*.55,w*.08,0,0,7);ctx.fill();ctx.restore();}
+  path(ctx,w,h,S); ctx.save(); ctx.clip();
+  ctx.fillStyle='rgba(255,255,255,.12)'; ctx.fillRect(-w,0,2*w,h);
+  ctx.fillStyle=LIQ[k]; ctx.fillRect(-w,h*.16,2*w,h);
+  if(!g&&!reduce) for(let i=0;i<14;i++){const bx=(Math.sin(i*91.7)*.5)*w*.8, sp=30+((i*37)%50), by=h-((t*sp+i*97)%(h*.8)); ctx.fillStyle='rgba(255,255,255,.32)'; ctx.beginPath(); ctx.arc(bx,by,1.5+(i%4),0,7); ctx.fill();}
+  ctx.restore();
+  const bandH=w*S.band, bandY=h*S.by-bandH/2, cols=Math.round(w), sw=img.width, shh=img.height;
+  for(let i=0;i<cols;i++){const u=(i+.5)/cols*2-1, th=Math.asin(u);
+   let sx=(rot*sw/1800+(th+Math.PI/2)/(2*Math.PI)*sw)%sw; if(sx<0) sx+=sw;
+   const dw=Math.max(1,(2/cols)/Math.cos(th)/(2*Math.PI)*sw);
+   ctx.drawImage(img,sx,0,Math.min(dw,sw-sx),shh,-w/2+i,bandY,1.25,bandH);}
+  const gr=ctx.createLinearGradient(-w/2,0,w/2,0);
+  gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(.16,'rgba(0,0,0,.08)');gr.addColorStop(.3,'rgba(255,255,255,.3)');gr.addColorStop(.38,'rgba(255,255,255,0)');gr.addColorStop(.78,'rgba(0,0,0,.06)');gr.addColorStop(1,'rgba(0,0,0,.6)');
+  path(ctx,w,h,S); ctx.fillStyle=gr; ctx.fill();
+  path(ctx,w,h,S); ctx.strokeStyle='rgba(255,255,255,.4)'; ctx.lineWidth=1.5; ctx.stroke();
+  if(!g) for(let i=0;i<24;i++){const dx=(Math.sin(i*12.9898)*43758.5453%1)*w*.8-w*.4, dy=h*.22+((Math.sin(i*78.233)*43758.5453%1+1)%1)*h*.72, r=1.2+(i%5)*.8;
+   ctx.fillStyle='rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(dx,dy,r,r*1.3,0,0,7); ctx.fill();}
+  ctx.fillStyle='rgba(255,255,255,.35)'; ctx.beginPath(); ctx.roundRect(-w*.3,h*.22,w*.05,h*.68,w*.03); ctx.fill();
+  const capW=w*S.cap, capH=h*.065, cg=ctx.createLinearGradient(-capW/2,0,capW/2,0);
+  cg.addColorStop(0,'#0d0d0d');cg.addColorStop(.35,'#4a4a4a');cg.addColorStop(1,'#080808');
+  ctx.fillStyle=cg; ctx.beginPath(); ctx.roundRect(-capW/2,0,capW,capH,6); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.12)'; ctx.lineWidth=1.5; for(let q=1;q<12;q++){const xx=-capW/2+q*capW/12; ctx.beginPath(); ctx.moveTo(xx,5); ctx.lineTo(xx,capH-5); ctx.stroke();}
+  ctx.restore();
+ }
+}
+const LW=1800, FRONT=54; // label units: rot is measured on an 1800-wide label
+
+/* ---------- 1. reveal video: plays once, holds on the logo; the frame shrinks into a card as you scroll ---------- */
+const intro=document.getElementById('top'), frame=document.getElementById('frame'), reveal=document.getElementById('reveal'), introCopy=document.getElementById('introCopy'), replay=document.getElementById('replay'), poster=document.getElementById('revealPoster');
+if(reduce){ poster.src='assets/reveal-end.jpg'; reveal.remove(); }
+else {
+ reveal.addEventListener('playing',()=>poster.style.opacity=0,{once:true});
+ reveal.addEventListener('ended',()=>replay.classList.add('on'));
+ reveal.play().catch(()=>{ poster.src='assets/reveal-end.jpg'; });
+ replay.onclick=()=>{ replay.classList.remove('on'); reveal.currentTime=0; reveal.play(); };
+}
+
+/* ---------- full-screen menu ---------- */
+const menu=document.getElementById('menu'), menuBtn=document.getElementById('menuBtn'), menuLbl=document.getElementById('menuLbl');
+let menuOpen=false;
+function setMenu(v){ menuOpen=v; menu.classList.toggle('open',v); document.body.classList.toggle('menu-open',v); document.body.classList.toggle('locked',v);
+ menuBtn.setAttribute('aria-expanded',v); menuLbl.textContent=v?'Close':'Menu';
+ [...menu.querySelectorAll('nav a')].forEach((a,i)=>a.style.transitionDelay=v?(.12+i*.05)+'s':'0s');
+ if(v) menu.querySelector('nav a').focus({preventScroll:true}); }
+menuBtn.onclick=()=>setMenu(!menuOpen);
+menu.addEventListener('click',e=>{ if(e.target.closest('nav a')) setMenu(false); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&menuOpen){ setMenu(false); menuBtn.focus(); }
+ if(e.key==='Tab'&&menuOpen){ const f=[menuBtn,...menu.querySelectorAll('a,button')]; const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();} else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();} } });
+const chips=document.getElementById('chips');
+FL.forEach((f,i)=>{const b=document.createElement('button'); b.textContent=nameOf(f); b.onclick=()=>{ setMenu(false); go(i,i<cur?-1:1); schedule(); document.getElementById('flavours').scrollIntoView({behavior:reduce?'auto':'smooth'}); }; chips.appendChild(b);});
+
+/* ---------- 2. flavour slider ---------- */
+const hero=document.getElementById('flavours'), host=document.getElementById('slides'), dashes=document.getElementById('dashes');
+const s200=document.getElementById('s200'), s500=document.getElementById('s500'), sizeNote=document.getElementById('sizeNote');
+const slides=FL.map((f,i)=>{
+ const s=document.createElement('div'); s.className='slide'+(i?'':' on'); s.setAttribute('role','group'); s.setAttribute('aria-roledescription','slide'); s.setAttribute('aria-label',`${nameOf(f)}, ${i+1} of ${FL.length}`);
+ if(i) s.setAttribute('aria-hidden','true');
+ s.innerHTML=`<div class="word" aria-hidden="true"><span>${f.a}</span><span>${f.b}</span></div>
+  <div class="bottle"><canvas role="img" aria-label="A-ONE Cold Rush ${nameOf(f)} bottle"></canvas></div>
+  <div class="sc"><div class="pill">${f.pill}</div><p>${f.tag}</p>
+  <div class="btns"><a class="btn fill" target="_blank" rel="noopener" href="${wa(`Hello Cold Rush, please send today's rate for ${nameOf(f)} (${f.s.map(x=>x+' ml').join(' / ')}).`)}">Ask for today's rate</a><a class="btn line" href="#menu-card">See the menu</a></div></div>`;
+ host.appendChild(s);
+ const d=document.createElement('button'); d.className='dash'+(i?'':' on'); d.setAttribute('role','tab'); d.setAttribute('aria-label',nameOf(f)); d.setAttribute('aria-selected',!i); dashes.appendChild(d);
+ return {el:s,f,word:s.querySelector('.word'),bottle:s.querySelector('.bottle'),cv:s.querySelector('canvas'),copy:s.querySelector('.sc'),rot:FRONT,spinV:0,entered:0,size:f.s[0],sizeK:1};
+});
+const dashEls=[...dashes.children];
+let cur=0,tr=null,timer=null;
+function setStage(i){ const r=document.documentElement.style; r.setProperty('--stage',FL[i].stage); r.setProperty('--glow',FL[i].glow); hero.style.backgroundColor=FL[i].stage; }
+function syncSize(){ const s=slides[cur], f=s.f;
+ s200.disabled=!f.s.includes(200); s500.disabled=!f.s.includes(500);
+ s200.setAttribute('aria-pressed',s.size===200); s500.setAttribute('aria-pressed',s.size===500);
+ sizeNote.textContent=f.s.length>1?'Choose a bottle':f.s[0]===500?'Only in 500 ml':'Only in 200 ml'; }
+function pickSize(sz){ const s=slides[cur]; if(!s.f.s.includes(sz)||s.size===sz) return; s.nextSize=sz; s.sizeT=performance.now(); clearTimeout(timer); schedule(); }
+s200.onclick=()=>pickSize(200); s500.onclick=()=>pickSize(500);
+setStage(0); syncSize();
+const M={K:2302,P:2.4,oldCopy:1.13,A:214,T0:.533,TAU:.197,CAP:900,inArt:.47,F0:.18,F1:.82,END:1.6,V0:750,KS:.07};
+const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const unit=()=>Math.min(innerWidth/1440,1.2);
+function go(n,dir=1){
+ n=(n+FL.length)%FL.length; if(n===cur) return;
+ if(tr) endTr();
+ const o=slides[cur], i=slides[n];
+ i.el.classList.add('on'); i.el.removeAttribute('aria-hidden');
+ dashEls.forEach((d,k)=>{d.classList.toggle('on',k===n); d.setAttribute('aria-selected',k===n);});
+ setStage(n); cur=n; syncSize(); syncSpin(n);
+ i.entered=performance.now(); i.rot=FRONT-LW*.55*dir;
+ if(reduce){ o.el.classList.remove('on'); o.el.setAttribute('aria-hidden','true'); i.rot=FRONT; return; }
+ tr={o,i,dir,t0:performance.now()};
+}
+function endTr(){ if(!tr) return; const {o,i}=tr; [o,i].forEach(s=>{s.word.style.transform=s.copy.style.transform=s.bottle.style.transform=''; s.word.style.opacity=s.copy.style.opacity=s.bottle.style.opacity=''; s.smear=0;});
+ o.el.classList.remove('on'); o.el.setAttribute('aria-hidden','true'); tr=null; }
+function stepTr(now){
+ const t=(now-tr.t0)/1000,u=unit(),d=tr.dir; if(t>=M.END){endTr();return;}
+ const f=sm((t-M.F0)/(M.F1-M.F0)), ox=-M.K*Math.pow(t,M.P), ov=M.K*M.P*Math.pow(t,M.P-1), {o,i}=tr;
+ o.word.style.transform=`translate3d(${d*ox*M.oldCopy*u}px,-54%,0)`; o.copy.style.transform=`translate3d(${d*ox*M.oldCopy*u}px,0,0)`;
+ o.bottle.style.transform=`translate(calc(-50% + ${d*ox*M.inArt*u*1.6}px),-50%)`; o.smear=Math.max(0,ov*M.inArt*1.6-M.V0)*M.KS*u; o.dirS=d;
+ o.word.style.opacity=o.copy.style.opacity=o.bottle.style.opacity=1-f;
+ let ix=M.A*Math.exp(-(t-M.T0)/M.TAU), iv=ix/M.TAU; if(ix>M.CAP){ix=M.CAP;iv=0;}
+ i.word.style.transform=`translate3d(${d*ix*u}px,-54%,0)`; i.copy.style.transform=`translate3d(${d*ix*u}px,0,0)`;
+ i.bottle.style.transform=`translate(calc(-50% + ${d*ix*M.inArt*u}px),-50%)`; i.smear=Math.max(0,iv*M.inArt-M.V0)*M.KS*u; i.dirS=d;
+ i.word.style.opacity=i.copy.style.opacity=i.bottle.style.opacity=Math.max(f,.001);
+}
+let heroVisible=false; new IntersectionObserver(es=>es.forEach(en=>heroVisible=en.isIntersecting),{threshold:.3}).observe(hero);
+function schedule(){ clearTimeout(timer); if(!reduce) timer=setTimeout(()=>{ if(heroVisible&&!document.hidden&&!menuOpen&&!drag) go(cur+1,1); schedule(); },5600); }
+document.getElementById('next').onclick=()=>{go(cur+1,1);schedule();};
+document.getElementById('prev').onclick=()=>{go(cur-1,-1);schedule();};
+dashEls.forEach((d,k)=>d.onclick=()=>{go(k,k<cur?-1:1);schedule();});
+hero.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){go(cur+1,1);schedule();} if(e.key==='ArrowLeft'){go(cur-1,-1);schedule();} });
+let tx=0,ty=0; hero.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty; if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2){go(cur+(dx<0?1:-1),dx<0?1:-1);schedule();}});
+let drag=null;
+host.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||!e.target.closest('.bottle')) return; drag={x:e.clientX,s:slides[cur]}; clearTimeout(timer); });
+addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x; drag.x=e.clientX; drag.s.rot-=dx*2.4; drag.s.spinV=-dx*2.4; });
+addEventListener('pointerup',()=>{ if(drag){drag=null;schedule();} });
+const pc=document.getElementById('parts'), px=pc.getContext('2d');
+function particles(now){
+ const dpr=Math.min(2,devicePixelRatio||1),W=pc.clientWidth,H=pc.clientHeight;
+ if(pc.width!==W*dpr){pc.width=W*dpr;pc.height=H*dpr;}
+ px.setTransform(dpr,0,0,dpr,0,0); px.clearRect(0,0,W,H); if(reduce) return;
+ const t=now/1000,f=FL[cur];
+ for(let i=0;i<26;i++){const a=i*2.399, rad=Math.min(W,H)*(.22+((i*.618)%1)*.3), x=W/2+Math.cos(a+t*.12*(i%2?1:-1))*rad*1.25, y=H*.5+Math.sin(a+t*.1)*rad*.8+Math.sin(t+i)*8, r=4+(i%5)*5;
+  if(i%3===0){px.save();px.translate(x,y);px.rotate(t*.4+i);px.fillStyle='rgba(255,255,255,.22)';px.strokeStyle='rgba(255,255,255,.5)';px.lineWidth=1.5;px.beginPath();px.roundRect(-r*1.6,-r*1.6,r*3.2,r*3.2,r*.6);px.fill();px.stroke();px.restore();}
+  else{px.fillStyle=i%2?'rgba(255,255,255,.18)':f.glow+'88';px.beginPath();px.arc(x,y,r,0,7);px.fill();}}
+}
+
+/* ---------- 3. spin ---------- */
+const spinSec=document.getElementById('label'), spinCv=document.querySelector('#spinBottle canvas'), facets=[...document.querySelectorAll('.facet')], meter=document.getElementById('meter');
+let spinF=FL[0];
+function syncSpin(i){ spinF=FL[i]; document.getElementById('spinName').textContent=nameOf(FL[i]); }
+
+/* ---------- 4. menu rows ---------- */
+document.getElementById('menuRows').innerHTML=FL.map(f=>`<tr><td><div class="fname"><i style="background:${f.glow}"></i><div><b>${nameOf(f)}</b>${f.k==='orange'?'<span class="new">500 ml only</span>':''}<small>${f.pill}</small></div></div></td><td class="lead" aria-hidden="true"></td>
+ <td class="sz">${f.s.includes(200)?'<span class="dot" aria-label="Available">✓</span>':'<span class="no" aria-label="Not available">–</span>'}</td>
+ <td class="sz">${f.s.includes(500)?'<span class="dot" aria-label="Available">✓</span>':'<span class="no" aria-label="Not available">–</span>'}</td></tr>`).join('');
+
+/* ---------- 5. shelf ---------- */
+const track=document.getElementById('track'), shelf=document.getElementById('fridge');
+const cards=FL.filter(f=>f.s.includes(200)).map(f=>{const c=document.createElement('a'); c.className='card'; c.href=wa(`Hello Cold Rush, I'd like to know today's rate for ${nameOf(f)} 200 ml.`); c.target='_blank'; c.rel='noopener';
+ c.style.background=`linear-gradient(160deg,${f.glow},${f.stage} 70%)`;
+ c.innerHTML=`<div class="cb"><canvas role="img" aria-label="${nameOf(f)} bottle"></canvas></div><h4>${nameOf(f)}</h4><p class="tag">${f.pill}</p><span class="ask">Ask on WhatsApp</span>`;
+ track.appendChild(c); const o={cv:c.querySelector('canvas'),f,rot:FRONT,hover:0}; c.addEventListener('pointerenter',()=>o.hover=1); c.addEventListener('pointerleave',()=>o.hover=0); return o;});
+
+/* ---------- 6. where: scroll scrubs the FPV flights ---------- */
+const where=document.getElementById('where'), v1=document.getElementById('v1'), v2=document.getElementById('v2'), caps=[...where.querySelectorAll('.cap')], whereBar=document.getElementById('whereBar'), whereLbl=document.getElementById('whereLbl');
+[v1,v2].forEach(v=>{ v.pause(); v.addEventListener('loadeddata',()=>{v.currentTime=0;}); });
+let lastSeek=[ -1,-1 ];
+function seek(v,i,tt){ if(!v.duration) return; const target=Math.min(v.duration-.05,Math.max(0,tt*v.duration)); if(Math.abs(target-lastSeek[i])>1/48 && !v.seeking){ v.currentTime=target; lastSeek[i]=target; } }
+
+/* ---------- loop ---------- */
+const nav=document.getElementById('nav');
+let last=performance.now();
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000); last=now; const vh=innerHeight;
+ // 1 intro
+ const ir=intro.getBoundingClientRect();
+ if(ir.bottom>0){ const p=Math.min(1,Math.max(0,-ir.top/(ir.height-vh)));
+  const e=p*p*(3-2*p), s=1-.14*e; frame.style.transform=`scale(${s})`; frame.style.borderRadius=(e*36)+'px';
+  introCopy.style.transform=`translateY(${-e*70}px)`; introCopy.style.opacity=1-Math.max(0,(p-.55)/.45); }
+ // 2 slider
+ if(tr) stepTr(now);
+ if(heroVisible||tr){
+  for(const s of slides){ if(!s.el.classList.contains('on')) continue;
+   const since=(now-s.entered)/1000, settle=FRONT+Math.sin(now/1600)*LW*.03;
+   if(!drag||drag.s!==s){ s.spinV*=.92; s.rot+=s.spinV*dt*30; s.rot+=(settle-s.rot)*Math.min(1,dt*3.2); }
+   // size swap: shrink out, swap, grow in
+   let scale=1; if(s.nextSize){ const k=(now-s.sizeT)/1000; if(k<.25) scale=1-k/.25*.4; else { s.size=s.nextSize; s.nextSize=0; s.sizeT=now; s.grow=1; syncSize(); } }
+   if(s.grow){ const k=(now-s.sizeT)/1000; scale=k<.45? .6+.4*(1-Math.pow(1-k/.45,3))*(1+.08*Math.sin(k/.45*Math.PI)) : 1; if(k>=.45) s.grow=0; s.rot-= s.grow? dt*900:0; }
+   const lift=s.entered?Math.max(0,1-since/.9)**3*120:0;
+   drawBottle(s.cv,s.f.k,s.rot,{size:s.size,t:now/1000,smear:s.smear||0,dir:s.dirS||1,lift,tilt:Math.sin(now/1900)*.03,scale});
+  }
+  particles(now);
+ }
+ // 3 spin
+ const r=spinSec.getBoundingClientRect();
+ if(r.top<vh&&r.bottom>0){ const p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
+  const sz=spinF.s.includes(200)?200:500;
+  drawBottle(spinCv,spinF.k,FRONT+p*LW*.75,{size:sz,t:now/1000});
+  const idx=p<.2?0:p<.42?1:p<.7?2:3; facets.forEach(el=>el.classList.toggle('on',+el.dataset.f===idx)); meter.style.width=(p*100)+'%'; }
+ // 5 shelf
+ const sr=shelf.getBoundingClientRect();
+ if(sr.top<vh&&sr.bottom>0){ const p=Math.min(1,Math.max(0,-sr.top/(sr.height-vh)));
+  const maxX=Math.max(0,track.scrollWidth-innerWidth); track.style.transform=`translate3d(${-p*maxX}px,0,0)`;
+  for(const c of cards){ const target=FRONT+(c.hover?LW*.35:0)+p*LW*.15; c.rot+=(target-c.rot)*Math.min(1,dt*4); drawBottle(c.cv,c.f.k,c.rot,{t:now/1000}); } }
+ // 6 where
+ const wr=where.getBoundingClientRect();
+ if(wr.top<vh&&wr.bottom>0){ const p=Math.min(1,Math.max(0,-wr.top/(wr.height-vh)));
+  const a=Math.min(1,p/.5), b=Math.max(0,(p-.5)/.5), mix=Math.min(1,Math.max(0,(p-.46)/.08));
+  if(!reduce){ seek(v1,0,a); seek(v2,1,b); }
+  v2.style.opacity=mix; caps[0].classList.toggle('on',p>.05&&p<.45); caps[1].classList.toggle('on',p>.55);
+  whereBar.style.width=(p*100)+'%'; whereLbl.textContent=p<.5?'Village · Ratnagiri':'City store'; }
+ nav.classList.toggle('solid',scrollY>vh*.9);
+ requestAnimationFrame(loop);
+}
+loaded.then(()=>{ slides[0].entered=performance.now(); requestAnimationFrame(loop); schedule(); });
+})();
+</script>
+</body>
+</html>
