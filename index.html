@@ -6,6 +6,9 @@
 <title>A-ONE Cold Rush Beverages | Soft drinks from Sangmeshwar, Ratnagiri</title>
 <meta name="description" content="A-ONE Cold Rush soft drinks in 12 flavours, 200 ml and 500 ml. Factory outlet and wholesale supply for shops, distributors and events. Fanasat, Sangmeshwar, Ratnagiri.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo-emblem.png">
+<meta property="og:image" content="assets/logo-emblem.png">
+<meta name="theme-color" content="#0A2A66">
 <style>
 @font-face{font-family:Poppins;src:url(assets/fonts/poppins-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Poppins;src:url(assets/fonts/poppins-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -54,8 +57,8 @@ section{position:relative}
 /* header */
 header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
 header.site.sh{box-shadow:0 8px 30px rgba(10,42,102,.08)}
-header .wrap{display:flex;align-items:center;height:76px;gap:28px}
-.logo img{height:46px;width:auto}
+header .wrap{display:flex;align-items:center;height:84px;gap:28px}
+.logo img{height:68px;width:auto}
 .nav{display:flex;gap:4px;margin-left:auto;list-style:none}
 .nav>li>a,.nav>li>button{display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--navy)}
 .nav>li>a:hover,.nav>li>button:hover,.nav>li>button[aria-expanded=true]{background:var(--ice)}
@@ -236,6 +239,9 @@ form.qf{background:#fff;color:var(--ink);border-radius:24px;padding:32px;display
 .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .about .img{border-radius:24px;overflow:hidden;aspect-ratio:4/3}
 .about .img img{width:100%;height:100%;object-fit:cover}
+.about .img{position:relative}
+.about .img img.seal{position:absolute;right:-18px;bottom:-18px;width:150px;height:150px;object-fit:contain;border-radius:0;filter:drop-shadow(0 12px 24px rgba(10,42,102,.35))}
+.about .img{overflow:visible}.about .img>img{border-radius:24px}
 .facts{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
 .facts div{padding:20px 16px 0 0}
 .facts b{display:block;font-weight:900;font-style:italic;font-size:40px;line-height:1;color:var(--navy)}
@@ -244,7 +250,7 @@ form.qf{background:#fff;color:var(--ink);border-radius:24px;padding:32px;display
 /* footer */
 footer{background:var(--navy2);color:#c9d8f0;padding:70px 0 30px}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
-footer img.fl{height:56px;width:auto}
+footer img.fl{height:72px;width:auto}
 footer p{margin-top:16px;font-size:14px;max-width:32ch}
 footer h4{font-size:14px;color:#fff;margin-bottom:14px}
 footer ul{list-style:none;display:grid;gap:9px;font-size:14px}
@@ -262,6 +268,7 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}.mgrid{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:900px){
  .nav,.hdr-cta{display:none}.burger{display:grid}
+ .mega{display:none}
  .util .hide-m{display:none}
  .trust .wrap{grid-template-columns:1fr 1fr}.trust div:nth-child(3){border-left:0}.trust div{padding:18px 8px}.trust div:nth-child(n+3){border-top:1px solid var(--line)}
  .grid{grid-template-columns:1fr 1fr;gap:12px}.pc .ph{height:200px}.pc img{height:194px}.pc h3{font-size:19px}.pc p{display:none}.pc{padding:16px 14px}
@@ -276,6 +283,7 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
  .hero .wrap{min-height:0;padding-top:calc(62vw - 20px);padding-bottom:48px}
  .pc .more{display:none}.sizes span{font-size:11.5px;padding:0 8px}
  .products,.camp,.finder,.trade,.about{padding:64px 0}
+ .about .img img.seal{right:10px;bottom:-16px;width:104px;height:104px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
@@ -303,7 +311,7 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 </header>
 
 <div class="drawer" id="drawer" aria-hidden="true">
- <div class="top"><img src="assets/logo-primary.svg" alt="A-ONE Cold Rush" style="height:40px"><button class="burger" style="display:grid" id="dClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="top"><img src="assets/logo-primary.svg" alt="A-ONE Cold Rush" style="height:54px"><button class="burger" style="display:grid" id="dClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <nav><a href="#drinks">Our drinks</a><a href="#finder">Flavour finder</a><a href="#where">Where to buy</a><a href="#trade">Trade quote</a><a href="#about">About us</a></nav>
  <a class="btn btn-o" href="tel:+917588237504">Call 75882 37504</a>
 </div>
@@ -411,7 +419,7 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 
  <section class="about" id="about" aria-labelledby="aboutH">
   <div class="wrap">
-   <div class="img rv"><img src="assets/reveal-end.jpg" alt="The A-ONE Cold Rush range lined up on ice with fresh fruit" loading="lazy"></div>
+   <div class="img rv"><img src="assets/reveal-end.jpg" alt="The A-ONE Cold Rush range lined up on ice with fresh fruit" loading="lazy"><img class="seal" src="assets/icon.svg" alt="" aria-hidden="true"></div>
    <div class="rv">
     <h2 class="h h2" id="aboutH" data-t="aTitle">About Cold Rush Beverages</h2>
     <p class="lede" style="margin-top:14px" data-t="aText">Cold Rush Beverages makes A-ONE Cold Rush soft drinks at Fanasat, Sangmeshwar, in Ratnagiri district. Every bottle carries its ingredients, nutrition per 100 ml and our FSSAI licence on the label.</p>
