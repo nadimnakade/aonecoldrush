@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A-ONE Cold Rush Beverages | Soft drinks from Sangmeshwar, Ratnagiri</title>
-<meta name="description" content="A-ONE Cold Rush soft drinks in 12 flavours, 200 ml and 500 ml. Factory outlet and wholesale supply for shops, distributors and events. Fanasat, Sangmeshwar, Ratnagiri.">
+<title>FizzUp Cold Rush | Soft drinks from Sangmeshwar, Ratnagiri</title>
+<meta name="description" content="FizzUp Cold Rush soft drinks in 12 flavours, 200 ml and 500 ml. Factory outlet and wholesale supply for shops, distributors and events. Fanasat, Sangmeshwar, Ratnagiri.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo-emblem.png">
 <meta property="og:image" content="assets/logo-emblem.png">
@@ -291,6 +291,24 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
  .about .img img.seal{right:10px;bottom:-16px;width:104px;height:104px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.modal .vis.idle img{animation:none}}
+
+/* fruit to fizz */
+.fz{background:#020b1d;color:#fff;padding:96px 0;overflow:hidden}
+.fz-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.fz .h2{color:#fff}.fz .lede{color:#c9d8f0}
+.fz-tabs{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+.fz-tabs button{height:40px;padding:0 14px 0 10px;border-radius:99px;border:1.5px solid rgba(255,255,255,.25);color:#fff;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:background .2s,border-color .2s,color .2s}
+.fz-tabs button i{width:12px;height:12px;border-radius:50%}
+.fz-tabs button:hover{border-color:#fff}
+.fz-tabs button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+.fz-replay{margin-top:22px;color:#fff;height:46px}
+.fz-stage{position:relative;height:640px;border-radius:28px;overflow:hidden;background:radial-gradient(70% 60% at 50% 62%,#0f3270,#020b1d);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.fz-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.fz-cap{position:absolute;left:24px;bottom:24px;padding:14px 20px;border-radius:16px;background:rgba(255,255,255,.95);color:var(--navy);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.fz-cap.on{opacity:1;transform:none}
+.fz-cap b{display:block;font-weight:900;font-style:italic;text-transform:uppercase;font-size:24px;line-height:1}
+.fz-cap span{font-size:13px;color:var(--orange);font-weight:600}
+@media (max-width:900px){.fz{padding:64px 0}.fz-in{grid-template-columns:1fr;gap:28px}.fz-stage{height:520px}}
 </style>
 </head>
 <body>
@@ -299,7 +317,7 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 
 <header class="site" id="hdr">
  <div class="wrap">
-  <a class="logo" href="#top" aria-label="A-ONE Cold Rush Beverages, home"><img src="assets/logo-primary.svg" alt="A-ONE Cold Rush Beverages" width="400" height="98"></a>
+  <a class="logo" href="#top" aria-label="FizzUp Cold Rush, home"><img src="assets/logo-primary.svg" alt="FizzUp Cold Rush" width="400" height="98"></a>
   <ul class="nav">
    <li><button id="megaBtn" aria-expanded="false" aria-controls="mega"><span data-t="nDrinks">Our drinks</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button></li>
    <li><a href="#finder" data-t="nFinder">Flavour finder</a></li>
@@ -310,24 +328,24 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  </div>
  <div class="mega" id="mega"><div class="wrap">
-  <div class="intro"><b data-t="mTitle">12 flavours, 2 sizes</b><p data-t="mText">Every A-ONE Cold Rush drink, in 200 ml and 500 ml bottles. Pick one to see its label.</p><a class="btn btn-n" href="#drinks" data-t="mAll">View all drinks</a></div>
+  <div class="intro"><b data-t="mTitle">12 flavours, 2 sizes</b><p data-t="mText">Every FizzUp Cold Rush drink, in 200 ml and 500 ml bottles. Pick one to see its label.</p><a class="btn btn-n" href="#drinks" data-t="mAll">View all drinks</a></div>
   <div class="mgrid" id="mgrid"></div>
  </div></div>
 </header>
 
 <div class="drawer" id="drawer" aria-hidden="true">
- <div class="top"><img src="assets/logo-primary.svg" alt="A-ONE Cold Rush" style="height:54px"><button class="burger" style="display:grid" id="dClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="top"><img src="assets/logo-primary.svg" alt="FizzUp Cold Rush" style="height:54px"><button class="burger" style="display:grid" id="dClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <nav><a href="#drinks">Our drinks</a><a href="#finder">Flavour finder</a><a href="#where">Where to buy</a><a href="#trade">Trade quote</a><a href="#about">About us</a></nav>
  <a class="btn btn-o" href="tel:+917588237504">Call 75882 37504</a>
 </div>
 
 <main id="top">
- <section class="hero" aria-label="A-ONE Cold Rush">
+ <section class="hero" aria-label="FizzUp Cold Rush">
   <div class="media"><img class="ph" id="heroPh" src="assets/reveal-start.jpg" alt=""><video id="heroV" src="assets/reveal.mp4" muted playsinline autoplay preload="auto" aria-hidden="true"></video></div>
   <div class="wrap">
    <span class="eyebrow"><i></i><span data-t="hEyebrow">Bottled in Sangmeshwar, Ratnagiri</span></span>
    <h1 class="h h1" data-t="hTitle">Ice-cold refreshment in 12 flavours</h1>
-   <p data-t="hText">A-ONE Cold Rush soft drinks in 200 ml and 500 ml bottles, supplied straight from our factory outlet to shops, distributors and events.</p>
+   <p data-t="hText">FizzUp Cold Rush soft drinks in 200 ml and 500 ml bottles, supplied straight from our factory outlet to shops, distributors and events.</p>
    <div class="ctas"><a class="btn btn-o" href="#drinks" data-t="hBtn1">Explore our drinks</a><a class="btn btn-l" href="#trade" style="color:#fff" data-t="hBtn2">Become a stockist</a></div>
   </div>
   <div class="ctrl"><button id="replay" aria-label="Replay the video"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Replay</span></button></div>
@@ -347,6 +365,19 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
     <div class="tabs" role="tablist" aria-label="Filter by size"><button role="tab" aria-selected="true" data-f="all">All 12</button><button role="tab" aria-selected="false" data-f="200">200 ml</button><button role="tab" aria-selected="false" data-f="500">500 ml</button></div>
    </div>
    <div class="grid" id="grid"></div>
+  </div>
+ </section>
+
+ <section class="fz" id="fruit-to-fizz" aria-labelledby="fzH">
+  <div class="wrap fz-in">
+   <div class="fz-copy rv">
+    <span class="eyebrow"><i></i>From the tree to the bottle</span>
+    <h2 class="h h2" id="fzH" style="margin-top:14px" data-t="fzTitle">From fruit to fizz</h2>
+    <p class="lede" style="margin-top:12px" data-t="fzText">Pick a flavour and watch it drop, burst and pour itself into a FizzUp Cold Rush bottle.</p>
+    <div class="fz-tabs" role="tablist" aria-label="Choose a flavour"></div>
+    <button class="btn btn-l fz-replay" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play again</button>
+   </div>
+   <div class="fz-stage"><canvas role="img" aria-label="Animation: a fruit falls from a tree, bursts and turns into a FizzUp Cold Rush bottle"></canvas><div class="fz-cap" aria-live="polite"><b></b><span></span></div></div>
   </div>
  </section>
 
@@ -389,7 +420,7 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
   <div class="wrap">
    <span class="eyebrow"><i></i>Village to city</span>
    <h2 class="h h2" id="whereH" style="margin-top:14px" data-t="wTitle">Where to buy Cold Rush</h2>
-   <p class="lede" style="margin-top:12px" data-t="wText">Ask for A-ONE Cold Rush at your local general store. Can't find it? Tell us your area and we'll point you to a stockist.</p>
+   <p class="lede" style="margin-top:12px" data-t="wText">Ask for FizzUp Cold Rush at your local general store. Can't find it? Tell us your area and we'll point you to a stockist.</p>
    <div class="cards3">
     <div class="c3 rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/></svg><h3>At your local shop</h3><p>Look for the Cold Rush poster at the door of kiranas and general stores.</p><a href="https://wa.me/917588237504?text=Hello%20Cold%20Rush%2C%20which%20shop%20near%20me%20sells%20your%20drinks%3F%20My%20area%20is%3A%20" target="_blank" rel="noopener">Ask which shop is nearest <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="c3 rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h3>Distributors</h3><p>Regular supply for your route at factory-outlet rates.</p><a href="#trade">Apply to distribute <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
@@ -424,10 +455,10 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 
  <section class="about" id="about" aria-labelledby="aboutH">
   <div class="wrap">
-   <div class="img rv"><img src="assets/reveal-end.jpg" alt="The A-ONE Cold Rush range lined up on ice with fresh fruit" loading="lazy"><img class="seal" src="assets/icon.svg" alt="" aria-hidden="true"></div>
+   <div class="img rv"><img src="assets/reveal-end.jpg" alt="The FizzUp Cold Rush range lined up on ice with fresh fruit" loading="lazy"><img class="seal" src="assets/icon.svg" alt="" aria-hidden="true"></div>
    <div class="rv">
     <h2 class="h h2" id="aboutH" data-t="aTitle">About Cold Rush Beverages</h2>
-    <p class="lede" style="margin-top:14px" data-t="aText">Cold Rush Beverages makes A-ONE Cold Rush soft drinks at Fanasat, Sangmeshwar, in Ratnagiri district. Every bottle carries its ingredients, nutrition per 100 ml and our FSSAI licence on the label.</p>
+    <p class="lede" style="margin-top:14px" data-t="aText">Cold Rush Beverages makes FizzUp Cold Rush soft drinks at Fanasat, Sangmeshwar, in Ratnagiri district. Every bottle carries its ingredients, nutrition per 100 ml and our FSSAI licence on the label.</p>
     <div class="facts"><div><b>12</b><span>Flavours</span></div><div><b>2</b><span>Bottle sizes</span></div><div><b>1</b><span>Factory outlet</span></div></div>
    </div>
   </div>
@@ -437,7 +468,7 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 <footer>
  <div class="wrap">
   <div class="fgrid">
-   <div><img class="fl" src="assets/logo-reverse-transparent.svg" alt="A-ONE Cold Rush Beverages"><p>Cold Rush Beverages, Fanasat, Sangmeshwar, Dist. Ratnagiri, Maharashtra.</p></div>
+   <div><img class="fl" src="assets/logo-reverse-transparent.svg" alt="FizzUp Cold Rush"><p>Cold Rush Beverages, Fanasat, Sangmeshwar, Dist. Ratnagiri, Maharashtra.</p></div>
    <div><h4>Drinks</h4><ul><li><a href="#drinks">All flavours</a></li><li><a href="#drinks" data-filter="200">200 ml range</a></li><li><a href="#drinks" data-filter="500">500 ml range</a></li><li><a href="#finder">Flavour finder</a></li></ul></div>
    <div><h4>Trade</h4><ul><li><a href="#trade">Trade quote</a></li><li><a href="#where">Where to buy</a></li><li><a href="#trade">Distributors</a></li><li><a href="#trade">Events</a></li></ul></div>
    <div><h4>Contact</h4><ul><li><a href="tel:+917588237504">75882 37504</a></li><li><a href="tel:+919270065821">92700 65821</a></li><li><a href="https://wa.me/917588237504" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
@@ -473,7 +504,7 @@ const WA='917588237504', wa=t=>`https://wa.me/${WA}?text=`+encodeURIComponent(t)
 const FL=[
  {k:'jeera',n:'Jeera Masala',tag:'Real spice blend',d:'Authentic jeera flavour, spicy and refreshing. A desi favourite with food.',c:'#c08a45',t:'#f6efe6',s:[200,500],tags:['spicy','food']},
  {k:'lemon',n:'Clear Lemon',tag:'Real fruit blend',d:'Zesty lemon burst, pure and refreshing.',c:'#9fd63a',t:'#f0f8e4',s:[200],tags:['fresh','afternoon']},
- {k:'blueberry',n:'Blueberry',tag:'Berry bliss',d:'Fresh blueberry flavour, cool and refreshing.',c:'#7d73e0',t:'#efeefb',s:[200],tags:['fruity','party']},
+ {k:'blueberry',n:'Blueberry',tag:'Real fruit blend',d:'Berry bliss, fresh and refreshing.',c:'#7d73e0',t:'#efeefb',s:[200],tags:['fruity','party']},
  {k:'kokum',n:'Rubab Kokum',tag:'Real fruit blend',d:'Zesty kokum burst, rich and refreshing. The taste of the Konkan.',c:'#c0284e',t:'#f9e9ee',s:[200],tags:['fruity','afternoon','spicy']},
  {k:'soda',n:'Royal Soda',tag:'Extra strong',d:'Classic soda, crisp and refreshing. Pure soda, perfectly refreshing.',c:'#4b74d6',t:'#ebf0fb',s:[200,500],tags:['fresh','food','bold']},
  {k:'pineapple',n:'Pineapple',tag:'Tropical refreshment',d:'Special pineapple, sweet and cool.',c:'#ffb21a',t:'#fff5e0',s:[200,500],tags:['fruity','party','travel']},
@@ -484,6 +515,7 @@ const FL=[
  {k:'apple',n:'Green Apple Mojito',tag:'Real fruit blend',d:'Zesty green apple burst, cool and refreshing.',c:'#a6d84a',t:'#f2f8e6',s:[200],tags:['fresh','travel','fruity']},
  {k:'cola',n:'Super Cola',tag:'Real cola blend',d:'Zesty cola burst, bold and refreshing.',c:'#d1262c',t:'#f8e8e8',s:[200,500],tags:['bold','party','food']}
 ];
+window.CR_FL=FL;
 const img=(f,sz)=>`assets/pack/${f.k}-${sz||f.s[0]}.webp`;
 
 /* header shadow + floating WhatsApp */
@@ -542,7 +574,7 @@ const modal=$('#modal'), box=$('.modal .box'), vis=$('.modal .vis'), mImg=$('#mI
 const EASE='cubic-bezier(.2,.8,.2,1)';
 function setSize(sz,anim=true){ msz=sz; const f=mf; $('#m200').disabled=!f.s.includes(200); $('#m500').disabled=!f.s.includes(500);
  $('#m200').setAttribute('aria-pressed',sz===200); $('#m500').setAttribute('aria-pressed',sz===500);
- const swap=()=>{ mImg.src=img(f,sz); mImg.alt=`A-ONE Cold Rush ${f.n} ${sz} ml bottle`; };
+ const swap=()=>{ mImg.src=img(f,sz); mImg.alt=`FizzUp Cold Rush ${f.n} ${sz} ml bottle`; };
  if(!anim||reduce||!mImg.animate){ swap(); }
  else { // turn the bottle round, swap at the edge, turn back
   const a1=mImg.animate([{transform:'perspective(800px) rotateY(0)'},{transform:'perspective(800px) rotateY(90deg) scale(.92)'}],{duration:220,easing:'ease-in',fill:'forwards'});
@@ -620,16 +652,143 @@ qf.addEventListener('submit',e=>{ e.preventDefault();
 
 /* language */
 const T={util:'फॅक्टरी आउटलेट · फणसट, संगमेश्वर, रत्नागिरी',nDrinks:'आमची पेये',nFinder:'फ्लेवर शोधा',nWhere:'कुठे मिळेल',nAbout:'आमच्याबद्दल',ctaQuote:'होलसेल दर विचारा',
- mTitle:'१२ फ्लेवर्स, २ साइझ',mText:'A-ONE कोल्ड रशची सर्व पेये, २०० मिली आणि ५०० मिली बाटल्यांमध्ये.',mAll:'सर्व पेये पहा',
- hEyebrow:'संगमेश्वर, रत्नागिरी येथे बाटलीबंद',hTitle:'१२ फ्लेवर्समध्ये थंडगार ताजेपणा',hText:'A-ONE कोल्ड रश सॉफ्ट ड्रिंक्स २०० मिली आणि ५०० मिली बाटल्यांमध्ये, थेट आमच्या फॅक्टरी आउटलेटवरून दुकाने, डिस्ट्रीब्युटर्स आणि कार्यक्रमांसाठी.',hBtn1:'आमची पेये पहा',hBtn2:'स्टॉकिस्ट बना',
+ mTitle:'१२ फ्लेवर्स, २ साइझ',mText:'FizzUp कोल्ड रशची सर्व पेये, २०० मिली आणि ५०० मिली बाटल्यांमध्ये.',mAll:'सर्व पेये पहा',
+ hEyebrow:'संगमेश्वर, रत्नागिरी येथे बाटलीबंद',hTitle:'१२ फ्लेवर्समध्ये थंडगार ताजेपणा',hText:'FizzUp कोल्ड रश सॉफ्ट ड्रिंक्स २०० मिली आणि ५०० मिली बाटल्यांमध्ये, थेट आमच्या फॅक्टरी आउटलेटवरून दुकाने, डिस्ट्रीब्युटर्स आणि कार्यक्रमांसाठी.',hBtn1:'आमची पेये पहा',hBtn2:'स्टॉकिस्ट बना',
  dTitle:'आमची पेये',dText:'कोणतीही बाटली निवडा आणि तिचे लेबल, घटक आणि साइझ पहा.',cTitle:'आमच्या फॅक्टरीतून तुमच्या गल्लीतल्या दुकानापर्यंत',cText:'आम्ही प्रत्येक फ्लेवर फणसट, संगमेश्वर येथे बाटलीबंद करतो आणि आमच्या फॅक्टरी आउटलेटवरून विकतो, त्यामुळे दुकानांना ताजा माल होलसेल दरात मिळतो.',cBtn:'तुमच्या दुकानात कोल्ड रश ठेवा',
- fTitle:'फ्लेवर शोधा',fText:'तीन सोपे प्रश्न. उत्तर देताच उजवीकडील सूचना बदलते.',wTitle:'कोल्ड रश कुठे मिळेल',wText:'तुमच्या जवळच्या जनरल स्टोअरमध्ये A-ONE कोल्ड रश मागा. सापडत नसेल तर तुमचा भाग सांगा, आम्ही जवळचा स्टॉकिस्ट सांगू.',
- tTitle:'होलसेल दर विचारा',tText:'दुकाने, डिस्ट्रीब्युटर्स आणि कार्यक्रमांसाठी. फॉर्म भरा आणि तुमची चौकशी व्हॉट्सॲपमध्ये तयार होईल.',aTitle:'कोल्ड रश बेव्हरेजेसबद्दल',aText:'कोल्ड रश बेव्हरेजेस रत्नागिरी जिल्ह्यातील फणसट, संगमेश्वर येथे A-ONE कोल्ड रश सॉफ्ट ड्रिंक्स बनवते. प्रत्येक बाटलीच्या लेबलवर घटक, प्रति १०० मिली पोषणमूल्ये आणि आमचा FSSAI परवाना छापलेला असतो.'};
+ fTitle:'फ्लेवर शोधा',fText:'तीन सोपे प्रश्न. उत्तर देताच उजवीकडील सूचना बदलते.',wTitle:'कोल्ड रश कुठे मिळेल',wText:'तुमच्या जवळच्या जनरल स्टोअरमध्ये FizzUp कोल्ड रश मागा. सापडत नसेल तर तुमचा भाग सांगा, आम्ही जवळचा स्टॉकिस्ट सांगू.',
+ tTitle:'होलसेल दर विचारा',tText:'दुकाने, डिस्ट्रीब्युटर्स आणि कार्यक्रमांसाठी. फॉर्म भरा आणि तुमची चौकशी व्हॉट्सॲपमध्ये तयार होईल.',aTitle:'कोल्ड रश बेव्हरेजेसबद्दल',fzTitle:'फळापासून फिझपर्यंत',fzText:'फ्लेवर निवडा आणि फळ खाली पडून, फुटून FizzUp कोल्ड रशच्या बाटलीत कसे भरते ते पहा.',aText:'कोल्ड रश बेव्हरेजेस रत्नागिरी जिल्ह्यातील फणसट, संगमेश्वर येथे FizzUp कोल्ड रश सॉफ्ट ड्रिंक्स बनवते. प्रत्येक बाटलीच्या लेबलवर घटक, प्रति १०० मिली पोषणमूल्ये आणि आमचा FSSAI परवाना छापलेला असतो.'};
 const els=$$('[data-t]'); els.forEach(el=>el._en=el.textContent);
 function setLang(l){ document.documentElement.lang=l; els.forEach(el=>{ const k=el.dataset.t; el.textContent= l==='mr'&&T[k]? T[k] : el._en; }); $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l)); try{localStorage.setItem('cr-lang',l);}catch(e){} }
 $('.lang').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setLang(b.dataset.l);});
 try{ const l=localStorage.getItem('cr-lang'); if(l==='mr') setLang('mr'); }catch(e){}
 })();
+</script>
+<script>
+/* fruit-to-fizz: a fruit falls, bursts, and its juice pulls together into the bottle */
+(() => {
+const sec=document.getElementById('fruit-to-fizz'); if(!sec) return;
+const cv=sec.querySelector('canvas'), ctx=cv.getContext('2d'), tabs=sec.querySelector('.fz-tabs'), cap=sec.querySelector('.fz-cap');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=window.CR_FL;
+const JUICE={mango:['#ffb000','#ff8a00','#ffd24a','#ff6a00'],litchi:['#ff7fa8','#ffd6e4','#e8396b','#fff'],lemon:['#fff07a','#d8f04a','#ffffff','#f5e000'],blueberry:['#5b3bb8','#8f7cff','#2a1a6e','#b9a8ff'],
+ jeera:['#8a5a2b','#c08a45','#5a3a17','#e0b27a'],kokum:['#8a1238','#c0284e','#5e0c25','#ff6f92'],soda:['#dff3ff','#ffffff','#9fd8ff','#c9ecff'],pineapple:['#ffcc33','#ffe27a','#f5a300','#fff2b0'],
+ mojito:['#a8e07a','#e6ffd6','#3f9e1e','#ffffff'],orange:['#ff8a1a','#ffb35a','#ff6a00','#ffd29a'],apple:['#a6d84a','#d6f59a','#5f9a1a','#ffffff'],cola:['#5a1e0c','#8a3a1c','#2a0e06','#c98a5a']};
+const LIQ={jeera:'#96602a',lemon:'#e8f4aa',blueberry:'#5f3ca0',kokum:'#871940',soda:'#e1ebf5',pineapple:'#facd46',mojito:'#cdebb0',mango:'#f59b1e',orange:'#ff8c1e',litchi:'#f8d2de',apple:'#aad769',cola:'#37160c'};
+const ON_TREE=['mango','litchi','lemon','blueberry','kokum','pineapple','orange','apple','mojito'];
+let cur=Math.max(0,F.findIndex(f=>f.k==='mango')), t0=0, W=0, H=0, dpr=1, parts=[], img=null, imgBox=null, running=false, visible=false, raf=0, splash=[], bubbles=[];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- tabs ---------- */
+tabs.innerHTML=F.map((f,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}"><i style="background:${f.c}"></i>${f.n}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; select(+b.dataset.i);});
+sec.querySelector('.fz-replay').onclick=()=>start();
+function select(i){ cur=i; [...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i)); start(); }
+
+/* ---------- sizing ---------- */
+function size(){ const r=cv.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); layout(); }
+addEventListener('resize',()=>{ size(); if(!running) draw(performance.now()); });
+function layout(){ if(!img) return; const bh=Math.min(H*.66,560), bw=bh*img.naturalWidth/img.naturalHeight; imgBox={x:W/2-bw/2,y:H*.5-bh/2+H*.05,w:bw,h:bh}; }
+
+/* ---------- fruit drawings ---------- */
+function leaf(c,x,y,s,a,col='#3f9e3a'){ c.save(); c.translate(x,y); c.rotate(a); c.fillStyle=col; c.beginPath(); c.moveTo(0,0); c.quadraticCurveTo(s*.5,-s*.35,s,0); c.quadraticCurveTo(s*.5,s*.35,0,0); c.fill(); c.strokeStyle='rgba(0,0,0,.2)'; c.lineWidth=1; c.beginPath(); c.moveTo(0,0); c.lineTo(s*.9,0); c.stroke(); c.restore(); }
+function shade(c,r,c1,c2,c3){ const g=c.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r*1.1); g.addColorStop(0,c1); g.addColorStop(.6,c2); g.addColorStop(1,c3); return g; }
+function fruit(c,k,x,y,r,rot){
+ c.save(); c.translate(x,y); c.rotate(rot);
+ if(k==='mango'){ c.fillStyle=shade(c,r,'#ffe36a','#ff9a1a','#d9441a'); c.beginPath(); c.ellipse(0,0,r*.82,r,-.35,0,7); c.fill(); leaf(c,-r*.1,-r*.95,r*1.1,-2.4,'#2f8f3a'); }
+ else if(k==='litchi'||k==='kokum'){ const kk=k==='kokum'; c.fillStyle=shade(c,r,kk?'#c0507a':'#ff6a7a',kk?'#7a1236':'#d4213e',kk?'#3e0718':'#8a1026'); c.beginPath(); c.arc(0,0,r,0,7); c.fill();
+  c.fillStyle='rgba(0,0,0,.16)'; for(let i=0;i<40;i++){const a=i*2.4,d=r*Math.sqrt(i/40)*.92; c.beginPath(); c.arc(Math.cos(a)*d,Math.sin(a)*d,r*.07,0,7); c.fill();} leaf(c,0,-r*.95,r*.9,-2,'#2f8f3a'); }
+ else if(k==='lemon'||k==='mojito'){ const lime=k==='mojito'; c.fillStyle=shade(c,r,lime?'#d8f59a':'#fff59a',lime?'#7cc23a':'#ffdd22',lime?'#3f7a12':'#d9a400'); c.beginPath(); c.ellipse(0,0,r*1.05,r*.82,0,0,7); c.fill(); c.beginPath(); c.ellipse(r*1.02,0,r*.16,r*.12,0,0,7); c.fill(); leaf(c,-r*.6,-r*.6,r*1.1,-2.3,lime?'#1f7a2a':'#2f8f3a'); if(lime){leaf(c,-r*.2,-r*.8,r*.9,-1.6,'#2fb04a');} }
+ else if(k==='blueberry'){ [[-.45,.2],[.45,.25],[0,-.3]].forEach(([dx,dy])=>{ c.save(); c.translate(dx*r,dy*r); const rr=r*.6; c.fillStyle=shade(c,rr,'#8f7cff','#3d2a9e','#1a0f4a'); c.beginPath(); c.arc(0,0,rr,0,7); c.fill(); c.fillStyle='#1a0f4a'; c.beginPath(); for(let j=0;j<5;j++){const a=j/5*7-1.57; c.lineTo(Math.cos(a)*rr*.22,Math.sin(a)*rr*.22-rr*.6);} c.fill(); c.restore(); }); leaf(c,0,-r*.9,r,-2.2,'#2f8f3a'); }
+ else if(k==='orange'){ c.fillStyle=shade(c,r,'#ffc06a','#ff8a1a','#c9530a'); c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.fillStyle='rgba(255,255,255,.12)'; for(let i=0;i<30;i++){const a=i*2.4,d=r*Math.sqrt(i/30)*.9; c.beginPath(); c.arc(Math.cos(a)*d,Math.sin(a)*d,r*.04,0,7); c.fill();} leaf(c,0,-r*.95,r,-2.1,'#2f8f3a'); }
+ else if(k==='apple'){ c.fillStyle=shade(c,r,'#e6ff9a','#9ad13a','#4f8a12'); c.beginPath(); c.moveTo(0,-r*.7); c.bezierCurveTo(r*.9,-r*1.15,r*1.25,r*.2,r*.55,r*.92); c.quadraticCurveTo(0,r*1.05,-r*.55,r*.92); c.bezierCurveTo(-r*1.25,r*.2,-r*.9,-r*1.15,0,-r*.7); c.fill(); c.strokeStyle='#5a3a17'; c.lineWidth=r*.08; c.beginPath(); c.moveTo(0,-r*.7); c.lineTo(r*.08,-r*1.05); c.stroke(); leaf(c,r*.08,-r*.95,r*.7,-.6,'#2f8f3a'); }
+ else if(k==='pineapple'){ c.fillStyle=shade(c,r,'#ffe27a','#f5a300','#a86400'); c.beginPath(); c.ellipse(0,r*.15,r*.72,r*.95,0,0,7); c.fill(); c.strokeStyle='rgba(120,70,0,.45)'; c.lineWidth=r*.04; for(let i=-4;i<=4;i++){c.beginPath(); c.moveTo(i*r*.25-r,-r); c.lineTo(i*r*.25+r,r*1.2); c.stroke(); c.beginPath(); c.moveTo(i*r*.25+r,-r); c.lineTo(i*r*.25-r,r*1.2); c.stroke();}
+  for(let j=-3;j<=3;j++) leaf(c,0,-r*.7,r*(1-.12*Math.abs(j)),-1.57+j*.28,'#2f8f3a'); }
+ else if(k==='jeera'){ for(let i=0;i<26;i++){const a=i*2.4,d=r*Math.sqrt(i/26)*.9; c.save(); c.translate(Math.cos(a)*d,Math.sin(a)*d); c.rotate(a*3); c.fillStyle=i%3?'#8a5a2b':'#c08a45'; c.beginPath(); c.ellipse(0,0,r*.22,r*.08,0,0,7); c.fill(); c.restore();} }
+ else { // soda, cola: an ice cube
+  c.fillStyle='rgba(220,240,255,.85)'; c.strokeStyle='#fff'; c.lineWidth=r*.08; c.beginPath(); c.roundRect(-r*.8,-r*.8,r*1.6,r*1.6,r*.25); c.fill(); c.stroke(); c.fillStyle='#fff'; c.beginPath(); c.roundRect(-r*.5,-r*.55,r*.5,r*.16,r*.08); c.fill(); }
+ c.restore();
+}
+function branch(c,sway,hx,hy){ c.save(); c.strokeStyle='#5a3a17'; c.lineCap='round'; c.lineWidth=16; c.beginPath(); c.moveTo(-20,H*.06); c.quadraticCurveTo(W*.3,H*.02+sway*.2,hx+W*.12,H*.09); c.stroke();
+ c.lineWidth=8; c.beginPath(); c.moveTo(W*.18,H*.05); c.quadraticCurveTo(W*.24,H*.0,W*.3,-10); c.stroke();
+ for(let i=0;i<9;i++){ const x=W*.04+i*W*.07, y=H*.05+Math.sin(i*1.7)*10; leaf(c,x,y,46+i%3*10,(i%2?-.5:2.6)+Math.sin(sway*.02+i)*.12,i%2?'#2f8f3a':'#3fae4a'); }
+ c.strokeStyle='#4a2e10'; c.lineWidth=4; c.beginPath(); c.moveTo(hx,H*.085); c.lineTo(hx+sway*.3,hy); c.stroke(); c.restore(); }
+
+/* ---------- particles ---------- */
+function targets(n){ // points inside the bottle silhouette over the image box, coloured like the bottle
+ const b=imgBox, w=(b.w-40*b.h/(b.h+20))/1.1, h=w*2.5, cx=b.x+b.w/2, top=b.y+b.h*.01, nk=w*.2, capH=h*.065, neckH=h*.045, sh=h*.19, r=w/2;
+ const p=new Path2D(); p.moveTo(cx-nk,top+capH); p.lineTo(cx-nk,top+capH+neckH); p.bezierCurveTo(cx-nk,top+capH+neckH+sh*.5,cx-r,top+capH+neckH+sh*.4,cx-r,top+capH+neckH+sh);
+ p.lineTo(cx-r,top+h-r*.25); p.quadraticCurveTo(cx-r,top+h,cx-r*.75,top+h); p.lineTo(cx+r*.75,top+h); p.quadraticCurveTo(cx+r,top+h,cx+r,top+h-r*.25); p.lineTo(cx+r,top+capH+neckH+sh);
+ p.bezierCurveTo(cx+r,top+capH+neckH+sh*.4,cx+nk,top+capH+neckH+sh*.5,cx+nk,top+capH+neckH); p.lineTo(cx+nk,top+capH); p.closePath();
+ p.rect(cx-w*.24,top,w*.48,capH);
+ ctx.setTransform(dpr,0,0,dpr,0,0); const out=[], f=F[cur], jc=JUICE[f.k]; let tries=0; const bandC=top+h*.43, bandH=Math.PI*w/3.1/2;
+ while(out.length<n && tries<n*20){ tries++; const x=rnd(cx-r,cx+r), y=rnd(top,top+h); if(!ctx.isPointInPath(p,x*dpr,y*dpr)) continue;
+  let col; if(y<top+capH) col='#1a1a1a'; else if(Math.abs(y-bandC)<bandH) col=Math.random()<.5?f.c:jc[(Math.random()*jc.length)|0]; else col=Math.random()<.85?LIQ[f.k]:'#ffffff';
+  out.push({x,y,col}); }
+ return out;
+}
+function burst(x,y){
+ const n=innerWidth<700?650:1100, tg=targets(n), jc=JUICE[F[cur].k];
+ parts=tg.map((t,i)=>{ const a=rnd(0,Math.PI*2), sp=rnd(200,900)*(Math.random()<.15?1.4:1); return {x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rnd(200,500),r:rnd(1.6,4.2),col:jc[i%jc.length],tc:t.col,tx:t.x,ty:t.y,d:rnd(0,.35),sx:0,sy:0,sw:rnd(.6,1.4)*(Math.random()<.5?-1:1)}; });
+ splash=[]; for(let i=0;i<26;i++){ const a=-Math.PI*rnd(.05,.95); splash.push({x,y,vx:Math.cos(a)*rnd(250,700),vy:Math.sin(a)*rnd(400,900),r:rnd(4,10),col:jc[i%jc.length]}); }
+}
+
+/* ---------- timeline ---------- */
+let state={};
+function start(){ const f=F[cur]; cap.querySelector('b').textContent=`FizzUp ${f.n}`; cap.querySelector('span').textContent=f.tag; cap.classList.remove('on');
+ sec.style.setProperty('--fz',f.c);
+ img=new Image(); img.src=`assets/pack/${f.k}-${f.s.includes(200)?200:500}.webp`; img.decode().catch(()=>{}).then(()=>{ layout();
+  const tree=ON_TREE.includes(f.k), hx=W*.5, hy=H*(tree?.2:-.05);
+  state={tree,hx,hy,fr:Math.min(W,H)*.07,impact:H*.74,fall:-1,boom:-1,form:-1,done:-1};
+  parts=[]; splash=[]; bubbles=[]; t0=performance.now();
+  if(reduce){ state.done=0; draw(t0); cap.classList.add('on'); return; }
+  if(!running){ running=true; raf=requestAnimationFrame(loop); } }); }
+let last=0;
+function loop(now){ if(!visible){ running=false; return; } const dt=Math.min(.033,(now-(last||now))/1000); last=now; step(now,dt); draw(now); raf=requestAnimationFrame(loop); }
+function step(now,dt){
+ const t=(now-t0)/1000, s=state; if(!s.fr) return;
+ if(s.fall<0 && t>(s.tree?1.0:.35)){ s.fall=t; s.y=s.hy; s.vy=0; s.rot=0; }
+ if(s.fall>=0 && s.boom<0){ s.vy+=2600*dt; s.y+=s.vy*dt; s.rot+=dt*4; if(s.y>=s.impact){ s.boom=t; burst(s.hx,s.impact); } }
+ if(s.boom>=0){
+  const k=t-s.boom;
+  for(const p of parts){ if(k<.42+p.d){ p.vy+=1500*dt; p.vx*=.97; p.vy*=.97; p.x+=p.vx*dt; p.y+=p.vy*dt; if(!p.sx){} }
+   else { if(!p.sx){ p.sx=p.x; p.sy=p.y; p.st=k; } const m=Math.min(1,(k-p.st)/1.0), e=m<.5?4*m*m*m:1-Math.pow(-2*m+2,3)/2;
+    const ang=(1-e)*p.sw*2.2, dx=p.sx-p.tx, dy=p.sy-p.ty, ca=Math.cos(ang), sa=Math.sin(ang);
+    p.x=p.tx+(dx*ca-dy*sa)*(1-e); p.y=p.ty+(dx*sa+dy*ca)*(1-e); p.col2=e; } }
+  for(const d of splash){ d.vy+=1800*dt; d.x+=d.vx*dt; d.y+=d.vy*dt; }
+  if(s.form<0 && k>1.75){ s.form=t; }
+  if(s.form>=0 && s.done<0 && t-s.form>.45){ s.done=t; cap.classList.add('on'); }
+  if(s.form>=0 && Math.random()<.5 && imgBox) bubbles.push({x:imgBox.x+imgBox.w*rnd(.3,.7),y:imgBox.y+imgBox.h*rnd(.5,.95),r:rnd(2,6),v:rnd(40,110),life:0});
+  for(const b of bubbles){ b.y-=b.v*dt; b.life+=dt; } bubbles=bubbles.filter(b=>b.life<2.2);
+ }
+}
+function draw(now){
+ const t=(now-t0)/1000, s=state, f=F[cur];
+ ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+ const g=ctx.createRadialGradient(W/2,H*.55,20,W/2,H*.55,Math.max(W,H)*.7); g.addColorStop(0,f.c+'66'); g.addColorStop(1,'rgba(2,11,29,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+ if(!s.fr) return;
+ if(reduce||s.done>=0&&reduce){ drawBottle(1,t); fruit(ctx,f.k,W*.22,H*.75,s.fr,0); return; }
+ const sway=Math.sin(t*3.2)*10;
+ if(s.tree) branch(ctx, s.fall<0?sway:0, s.hx, s.fall<0? s.hy : s.hy);
+ if(s.boom<0){ const fx=s.hx+(s.fall<0?sway*.3:0), fy=s.fall<0?s.hy+s.fr:s.y; fruit(ctx,f.k,fx,fy,s.fr,s.fall<0?sway*.02:s.rot);
+  if(s.fall>=0){ ctx.strokeStyle='rgba(255,255,255,.25)'; ctx.lineWidth=2; for(let i=-1;i<=1;i++){ ctx.beginPath(); ctx.moveTo(fx+i*s.fr*.5,fy-s.fr*1.3); ctx.lineTo(fx+i*s.fr*.5,fy-s.fr*1.3-Math.min(120,s.vy*.08)); ctx.stroke(); } } }
+ if(s.boom>=0){ const k=t-s.boom;
+  if(k<.6){ ctx.strokeStyle=`rgba(255,255,255,${.8*(1-k/.6)})`; ctx.lineWidth=10*(1-k/.6)+2; ctx.beginPath(); ctx.ellipse(s.hx,s.impact,40+k*700,(40+k*700)*.28,0,0,7); ctx.stroke();
+   ctx.fillStyle=`rgba(255,255,255,${.5*(1-k/.25)})`; if(k<.25){ ctx.beginPath(); ctx.arc(s.hx,s.impact,s.fr*2.2*(1+k*4),0,7); ctx.fill(); } }
+  for(const d of splash){ if(d.y>H+20) continue; ctx.globalAlpha=Math.max(0,1-k/1.1); ctx.fillStyle=d.col; ctx.beginPath(); ctx.ellipse(d.x,d.y,d.r,d.r*1.3,Math.atan2(d.vy,d.vx)+1.57,0,7); ctx.fill(); } ctx.globalAlpha=1;
+  const fade=s.form>=0?Math.max(0,1-(t-s.form)/.45):1, glow=s.form>=0?Math.min(1,(t-s.form)/.45):0;
+  if(glow>0){ const gg=ctx.createRadialGradient(W/2,imgBox.y+imgBox.h*.55,10,W/2,imgBox.y+imgBox.h*.55,imgBox.h*.7); gg.addColorStop(0,`rgba(255,255,255,${.35*glow})`); gg.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=gg; ctx.fillRect(0,0,W,H); drawBottle(glow,t); }
+  if(fade>0){ ctx.globalAlpha=fade; for(const p of parts){ ctx.fillStyle=(p.col2||0)>.55?p.tc:p.col; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*(1-.35*(p.col2||0)),0,7); ctx.fill(); } ctx.globalAlpha=1; }
+  for(const b of bubbles){ ctx.strokeStyle=`rgba(255,255,255,${.7*(1-b.life/2.2)})`; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(b.x+Math.sin(b.life*6)*4,b.y,b.r,0,7); ctx.stroke(); }
+ }
+}
+function drawBottle(a,t){ if(!img||!imgBox) return; const b=imgBox, pop=a<1?.9+.1*a:1+Math.sin(t*2)*.008, bob=a>=1?Math.sin(t*1.6)*6:0;
+ ctx.save(); ctx.globalAlpha=a; ctx.translate(b.x+b.w/2,b.y+b.h/2+bob); ctx.scale(pop,pop); ctx.drawImage(img,-b.w/2,-b.h/2,b.w,b.h); ctx.restore(); }
+
+/* ---------- play when on screen ---------- */
+new IntersectionObserver(es=>es.forEach(e=>{ visible=e.isIntersecting;
+ if(visible){ size(); if(!state.fr||!e.target._played){ e.target._played=true; start(); } else if(!running&&!reduce){ running=true; last=0; raf=requestAnimationFrame(loop);} } }),{threshold:.35}).observe(sec);
+})();
+
 </script>
 </body>
 </html>
